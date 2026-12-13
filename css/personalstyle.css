@@ -1,0 +1,1945 @@
+/*--MAIN--*/
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	padding: 90px 40px 40px 40px;
+	background-color: #0a0a0a;
+	color: #f2f2f2;
+	font-family: "Segoe UI", Arial, sans-serif;
+	font-size: 18px;
+	line-height: 1.6;
+	animation: page-in 0.6s ease;
+}
+
+@keyframes page-in {
+	from {opacity: 0; transform: translateY(-35px);}
+	to {opacity: 1; transform: translateY(0);}
+}
+
+body#page-home      { background-color: #0a0a0a; }
+body#page-about     { background-color: #16060a; }
+body#page-education { background-color: #06121c; }
+body#page-gallery   { background-color: #120a1c; }
+body#page-contact   { background-color: #1c0808; }
+
+h1, h2, h3 {
+	font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+	font-weight: bold;
+	letter-spacing: 1px;
+	line-height: 1.2;
+}
+
+h1 { font-size: 64px; }
+h2 { font-size: 32px; }
+h3 { font-size: 22px; }
+
+a {
+	color: #ff2a2a;
+	text-decoration: none;
+}
+
+.label {
+	color: #ff2a2a;
+	font-size: 14px;
+	letter-spacing: 4px;
+}
+
+
+/*--MENU--*/
+
+#menu {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	margin: 0;
+	padding: 20px 0;
+	text-align: center;
+	list-style-type: none;
+	background-color: rgba(10, 10, 10, 0.85);
+	z-index: 10;
+}
+
+#menu li {
+	display: inline-block;
+	margin: 0 18px;
+}
+
+#menu a {
+    color: #cccccc;
+    font-size: 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercases;
+    transition: color 0.5s;
+}
+
+#menu a:hover {
+	color: #ff2a2a;
+}
+
+#menu a.active {
+	color: #ff2a2a;
+	border-bottom: 2px solid #ff2a2a;
+}
+
+
+#menu li:first-child a::before {
+	content: "\2190\00a0";
+}
+
+/*--LOADER--*/
+
+#loader {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	line-height: 100vh;
+	margin: 0;
+	background-color: #000000;
+	color: #ff2a2a;
+	font-family: 'Press Start 2P';
+	font-size: 25px;
+	letter-spacing: 2px;
+	text-align: center;
+	z-index: 100;
+	animation: flicker 0.6s infinite, loader-exit 0.8s ease 1s forwards;
+}
+
+#loader::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 56%;
+	width: 0;
+	height: 6px;
+	margin-left: -150px;
+	background-color: #ff2a2a;
+	animation: bar-fill 1s linear forwards;
+}
+
+@keyframes flicker {
+	0%   { color: #ff2a2a; }
+	50%  { color: #660000; }
+	100% { color: #ff2a2a; }
+}
+
+@keyframes bar-fill {
+	from { width: 0; }
+	to   { width: 300px; }
+}
+
+@keyframes loader-exit {
+	from { opacity: 1; visibility: visible; }
+	to   { opacity: 0; visibility: hidden; }
+}
+
+
+/*--HOME--*/
+
+body#page-home {
+	min-height: 100vh;
+	box-sizing: border-box;
+	padding: 70px 20px 40px 20px;
+	text-align: center;
+	background-color: #0a0a0a;
+	background-image:
+		linear-gradient(rgba(10, 0, 0, 0.45), rgba(40, 0, 0, 0.75)),
+		url("../animation/knight.gif");
+	background-size: 100% 100%, auto 140%;
+	background-position: 0% 50%;
+	background-repeat: no-repeat;
+	image-rendering: pixelated;
+	animation: pan 40s ease-in-out infinite alternate;
+}
+
+@keyframes pan {
+	from { background-position: 0% 50%; }
+	to   { background-position: 100% 50%; }
+}
+
+#page-home #title {
+	max-width: 900px;
+	margin: 0 auto;
+	font-family: 'Press Start 2P', cursive;
+	font-size: 36px;
+	line-height: 1.5;
+	color: #ffffff;
+	text-shadow: 4px 4px 0 #8b0000;
+}
+
+#page-home #intro {
+	margin: 20px 0 0 0;
+	font-size: 30px;
+	color: #ff2a2a;
+}
+
+#page-home #bio {
+	max-width: 480px;
+	margin: 14px auto 0 auto;
+	font-size: 16px;
+	color: #bbbbbb;
+}
+
+#page-home #menu {
+	position: static;
+	width: 360px;
+	margin: 50px auto 0 auto;
+	padding: 0;
+	background-color: transparent;
+	overflow: visible;
+}
+
+#page-home #menu li:nth-child(1) {
+	display: none;
+}
+
+#page-home #menu li {
+	display: block;
+	margin: 14px 0;
+}
+
+#page-home #menu a {
+	display: block;
+	position: relative;
+	font-family: 'Press Start 2P', cursive;
+	padding: 14px 0;
+	border: 3px solid #555555;
+	background-color: rgba(20, 20, 20, 0.8);
+	color: #dddddd;
+	font-size: 20px;
+	letter-spacing: 4px;
+	transition: transform 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+/* pointer anywhere on the menu: every button shrinks a little */
+#page-home #menu:hover a {
+	transform: scale(0.94);
+}
+
+#page-home #menu a:hover {
+	transform: scale(1.12);
+	background-color: #ff2a2a;
+	border-color: #ffffff;
+	color: #ffffff;
+}
+
+/*--PIXEL STICKERS--*/
+
+#page-home #menu a::before,
+#page-home #menu a::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+
+    width: 48px;
+    height: 48px;
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(-50%) scale(0.6);
+    transition: opacity 0.3s, transform 0.3s;
+
+    image-rendering: pixelated;
+}
+
+/* LEFT SIDE */
+#page-home #menu a::before {
+    left: -65px;
+}
+
+/* RIGHT SIDE */
+#page-home #menu a::after {
+    right: -65px;
+}
+
+/* APPEAR WHEN HOVER */
+#page-home #menu a:hover::before,
+#page-home #menu a:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ABOUT ME - STEVE ON LEFT */
+#page-home #menu li:nth-child(2) a::before {
+    background-image: url("../animation/boutme.gif");
+}
+
+/* EDUCATION - BOOK ON RIGHT */
+#page-home #menu li:nth-child(3) a::after {
+    background-image: url("../animation/book.gif");
+}
+
+/* GALLERY - CAMERA ON LEFT */
+#page-home #menu li:nth-child(4) a::before {
+    background-image: url("../animation/chest.gif");
+}
+
+/* CONTACT - ENVELOPE ON RIGHT */
+#page-home #menu li:nth-child(5) a::after {
+    background-image: url("../animation/contact.gif");
+}
+
+/*--ABOUT--*/
+
+body#page-about {
+	padding: 0;
+	background-color: #16060a;
+}
+
+/* ---------- SECTIONS: full-width scenes with a divider strip ---------- */
+
+#page-about .part {
+	position: relative;
+	z-index: 0;
+	overflow: hidden;
+	padding: 100px 60px 110px 60px;
+}
+
+#page-about #who     { background-color: #16060a; }
+#page-about #facts   { background-color: #2a0a12; }
+#page-about #animals { background-color: #1c0a0a; }
+#page-about #food    { background-color: #2b0c0c; }
+#page-about #music   { background-color: #180612; }
+#page-about #games   { background-color: #0f0608; }
+
+/* smooth blend: the bottom of each section fades into the NEXT section's colour */
+#page-about .part::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 80px;
+	border-bottom: 2px solid rgba(255, 42, 42, 0.45);
+	z-index: -1;
+}
+
+#page-about #who::after     { border-bottom: none ;}
+#page-about #facts::after   { border-bottom: none ;}
+#page-about #animals::after { border-bottom: none ;}
+#page-about #food::after    { border-bottom: none;}
+#page-about #music::after   { border-bottom: none;}
+#page-about #games::after   { border-bottom: none;}
+
+/* ---------- WHO AM I ---------- */
+
+#page-about #who {
+	min-height: 520px;
+	padding-top: 130px;
+}
+
+#page-about #title {
+	margin: 10px 0 0 0;
+	font-family: Georgia, "Times New Roman", serif;
+	font-style: italic;
+	font-weight: normal;
+	font-size: 72px;
+	line-height: 1.05;
+	letter-spacing: 0;
+	animation: who-slide-in 2.3s ease-out both;
+}
+
+@keyframes who-slide-in {
+    from {
+  
+        transform: translateX(-70px);
+    }
+
+    to {
+
+        transform: translateX(0);
+    }
+}
+
+#page-about #intro {
+	max-width: 520px;
+	margin: 20px 0 0 0;
+	font-size: 16px;
+	color: #999999;
+}
+
+/*--SLIME GUIDE--*/
+
+#page-about #slime-guide {
+    clear: left;
+    position: relative;
+    display: block;
+    width: 55%;
+    height: 100px;
+    margin: 25px 0 0 0;
+
+    /* MOVE SLIME DOWN */
+    transform: translateY(170px);
+}
+
+/* SLIME */
+#page-about #slime {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 80px;
+    height: 80px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* SPEECH BUBBLE */
+#page-about #slime-bubble {
+    position: absolute;
+    left: 0;
+    bottom: 85px;
+
+    display: block;
+    box-sizing: border-box;
+    width: 330px;
+    min-height: 65px;
+    padding: 15px 18px;
+
+    background-color: #f0eadc;
+    border: 2px solid #8c2635;
+    border-radius: 12px;
+
+    color: #26151a;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+
+    box-shadow: 5px 5px 0 #080305;
+
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+/* SPEECH BUBBLE TAIL */
+#page-about #slime-bubble::before {
+    content: "";
+    position: absolute;
+
+    left: 28px;
+    bottom: -12px;
+
+    width: 0;
+    height: 0;
+
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 12px solid #f0eadc;
+}
+
+/* SHOW BUBBLE ON HOVER */
+#page-about #who:has(#jump a:hover) #slime-bubble {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TEXT DISPLAY */
+#page-about #slime-bubble::after {
+    display: block;
+    white-space: normal;
+    overflow: visible;
+    width: auto;
+}
+
+/*--SLIME MESSAGES--*/
+
+/* BIO */
+#page-about #who:has(#jump li:nth-child(1) a:hover) #slime-bubble::after {
+    content: "Here are some quick facts about me.";
+}
+
+/* ANIMALS */
+#page-about #who:has(#jump li:nth-child(2) a:hover) #slime-bubble::after {
+    content: "These are some animals I like and super cool too.";
+}
+
+/* FOOD */
+#page-about #who:has(#jump li:nth-child(3) a:hover) #slime-bubble::after {
+    content: "These are some of my favourite foods.";
+}
+
+/* MUSIC */
+#page-about #who:has(#jump li:nth-child(4) a:hover) #slime-bubble::after {
+    content: "Those are some songs I enjoy listening to.";
+}
+
+/* GAMES */
+#page-about #who:has(#jump li:nth-child(5) a:hover) #slime-bubble::after {
+    content: "There are some games I enjoy playing.";
+}
+
+#page-about #who:has(#potrait:hover) #slime-bubble {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 6s;
+}
+
+#page-about #who:has(#potrait:hover) #slime-bubble::after {
+    content: "Stop touching that photo for too long tho";
+}
+
+/* ---------- LABELS AND HEADINGS ---------- */
+
+/* SCROLL REVEAL TITLE */
+
+.reveal-title {
+    opacity: 0;
+    transform: translateY(-35px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-title.show-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#page-about .label {
+	margin: 0 8px;
+	text-align: center;
+}
+
+/*--SECTION LABEL COLOURS--*/
+
+/* WHO AM I */
+#page-about #who .label {
+    color: #ff6b75;
+}
+
+/* FACTS */
+#page-about #facts .label {
+    color: #ff5268;
+}
+
+/* ANIMALS */
+#page-about #animals .label {
+    color: #e87968;
+}
+
+/* FOOD */
+#page-about #food .label {
+    color: #f0a05d;
+}
+
+/* MUSIC */
+#page-about #music .label {
+     color: #d68cff;
+}
+
+/* GAMES */
+#page-about #games .label {
+    color: #eeeeee;
+}
+
+#page-about #who .label {
+	text-align: left;
+}
+
+#page-about h2 {
+	margin: 8px 0 50px 0;
+	font-size: 40px;
+	text-align: center;
+}
+
+#page-about #title {
+	margin: 6px 0 20px 0;
+	font-size: 56px;
+}
+
+/*--JUMP BUTTONS--*/
+
+#page-about #jump {
+    float: left;
+    width: 55%;
+    margin: 36px 0 0 0;
+    padding: 0;
+    text-align: left;
+    list-style-type: none;
+}
+
+#page-about #jump li {
+    display: inline-block;
+    margin: 6px 8px 6px 0;
+}
+
+/*--JUMP BUTTON DESIGN--*/
+
+#page-about #jump a {
+    display: block;
+    padding: 14px 18px;
+
+    color: #f2f2f2;
+    background-color: #260b12;
+    border: 2px solid #8c2635;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: 1.8;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    box-shadow: 5px 5px 0 #080305;
+
+    transition: 0.25s ease;
+}
+
+/* HOVER */
+
+#page-about #jump a:hover {
+    color: white;
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 #080305;
+}
+
+/* CLICK */
+
+#page-about #jump a:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 #080305;
+}
+
+
+/*--SECTION COLOURS--*/
+
+/* FACTS */
+#page-about #jump a[href="#facts"] {
+    border-color: #a83245;
+}
+#page-about #jump a[href="#facts"]:hover {
+    background-color: #8c263b;
+}
+
+/* ANIMALS */
+#page-about #jump a[href="#animals"] {
+    border-color: #b45b48;
+}
+#page-about #jump a[href="#animals"]:hover {
+    background-color: #713729;
+}
+
+/* FOOD */
+#page-about #jump a[href="#food"] {
+    border-color: #c77b45;
+}
+#page-about #jump a[href="#food"]:hover {
+    background-color: #874321;
+}
+
+/* MUSIC */
+#page-about #jump a[href="#music"] {
+    border-color: #a66acb;
+}
+#page-about #jump a[href="#music"]:hover {
+    background-color: #59316e;
+}
+
+/* GAMES */
+#page-about #jump a[href="#games"] {
+    background-color: #0f0608;
+    border-color: #a88b50;
+}
+
+#page-about #jump a[href="#games"]:hover {
+    background-color: #25171d;
+}
+
+#page-about #intro {
+	max-width: 620px;
+	margin: 0;
+	font-size: 22px;
+	color: #dddddd;
+}
+
+
+/* PORTRAIT */
+
+#page-about #potrait {
+    display: block;
+    float: right;
+    box-sizing: border-box;
+    width: 420px;
+    height: 530px;
+    margin: 0 0 12px 50px;
+    padding: 12px;
+
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+
+    object-fit: cover;
+    object-position: center;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.2s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+#page-about #potrait:hover {
+    border-color: rgba(255, 42, 42, 0.8);
+    box-shadow: 0 0 25px rgba(255, 42, 42, 0.35),
+                0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes photo-slide-in {
+    from {
+        opacity: 0;
+        translate: 70px 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* PHOTO BUTTONS */
+
+#page-about #photo-buttons {
+    float: right;
+    clear: right;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    width: 420px;
+    height: 50px;
+    margin: 20px 0 0 50px;
+}
+
+
+/* ARROW BUTTONS */
+
+#page-about #photo-prev,
+#page-about #photo-next {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin: 0;
+    border: 2px solid #ff2a2a;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #ff2a2a;
+    font-size: 16px;
+    line-height: 1;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+
+/* ARROW SYMBOLS */
+
+#page-about #photo-prev::before {
+    content: "\2190";
+}
+
+#page-about #photo-next::before {
+    content: "\2192";
+}
+
+
+/* HOVER EFFECT */
+
+#page-about #photo-prev:hover,
+#page-about #photo-next:hover {
+    background-color: #ff2a2a;
+    color: #ffffff;
+}
+
+#page-about #photo-prev:hover {
+    transform: translateX(-3px);
+}
+
+#page-about #photo-next:hover {
+    transform: translateX(3px);
+}
+
+
+#page-about #photo-prev:hover { transform: translateX(-4px); }
+#page-about #photo-next:hover { transform: translateX(4px); }
+
+/* PORTRAIT STACK TRANSITION */
+
+@keyframes photo-lift-out {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-45px) scale(0.96);
+        opacity: 0;
+    }
+}
+
+@keyframes photo-drop-in {
+    from {
+        transform: translateY(-45px) scale(0.96);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* ---------- SECTION 2: FACTS TABLE ---------- */
+
+
+#page-about #facts-table {
+	width: 760px;
+	margin: 0 auto;
+	border-collapse: collapse;
+	background-color: rgba(255, 255, 255, 0.04);
+}
+
+#page-about #facts-table th {
+	width: 200px;
+	padding: 16px 24px;
+	border-bottom: 1px solid #3a1a20;
+	color: #ff2a2a;
+	font-size: 14px;
+	letter-spacing: 3px;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+#page-about #facts-table td {
+	padding: 16px 24px;
+	border-bottom: 1px solid #3a1a20;
+}
+
+#page-about #facts-table tr:hover {
+	background-color: rgba(255, 42, 42, 0.12);
+}
+
+/*--FACTS DECORATIONS--*/
+
+#page-about #facts {
+    position: relative;
+}
+
+/* CAMPFIRE - LEFT SIDE */
+
+#page-about #facts-campfire {
+    position: absolute;
+    left: 60px;
+    bottom: 110px;
+
+    width: 130px;
+    height: 130px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+
+    pointer-events: none;
+}
+
+/* ENDERMAN - RIGHT SIDE */
+
+#page-about #facts-enderman {
+    position: absolute;
+    right: 110x;
+    bottom: 110px;
+
+    width: 220px;
+    height: 450px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+
+    pointer-events: none;
+}
+
+/* PARROT - RIGHT SIDE OF TABLE */
+
+#page-about #facts-parrot {
+    position: absolute;
+    right: 140px;
+    bottom: 210px;
+
+    width: 110px;
+    height: 110px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+
+    z-index: 3;
+    pointer-events: none;
+}
+
+/*--ANIMAL CARDS--*/
+
+#page-about .cards {
+	margin: 0;
+	padding: 0;
+	text-align: center;
+	list-style-type: none;
+}
+
+#page-about .card {
+	display: inline-block;
+	vertical-align: top;
+	width: 230px;
+	margin: 70px 18px 20px 18px;
+	padding: 0 24px 28px 24px;
+	background-color: rgba(30, 10, 14, 0.85);
+	border: 2px solid #3a1a20;
+	border-radius: 24px;
+	transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+#page-about .card img {
+	display: block;
+	width: 220px;
+	height: 230px;
+	margin: -60px auto 18px auto;
+	object-fit: cover;
+	border-radius: 16px;
+	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+	transition: transform 0.4s, box-shadow 0.4s;
+}
+
+#page-about .card h3 {
+	margin: 0 0 8px 0;
+	color: #ffffff;
+	font-size: 22px;
+	text-transform: uppercase;
+}
+
+#page-about .card p {
+	margin: 0;
+	color: #aaaaaa;
+	font-size: 14px;
+}
+
+/* hover: the card lifts and glows, the photo rises further */
+#page-about .card:hover {
+	transform: translateY(-10px);
+	border-color: #ff2a2a;
+	box-shadow: 0 0 30px rgba(255, 42, 42, 0.4);
+}
+
+#page-about .card:hover img {
+	transform: translateY(-14px) scale(1.04);
+	box-shadow: 0 0 0 3px #ff2a2a, 0 20px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- SECTION 3: ANIMAL BACKGROUND SCENES ---------- */
+
+/* hidden pictures behind the section, ready to fade in */
+#page-about .scene {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+	z-index: -1;
+	transition: opacity 1s;
+}
+
+
+#page-about #animals:has(#card-tiger:hover) #scene-jungle {
+	opacity: 0.55;
+}
+
+#page-about #animals:has(#card-shark:hover) #scene-ocean {
+	opacity: 0.55;
+}
+
+#page-about #animals:has(#card-eagle:hover) #scene-sky {
+	opacity: 0.55;
+}
+
+#page-about #animals:has(#card-snake:hover) #scene-desert {
+	opacity: 0.55;
+}
+
+
+/* ---------- SECTION 4: FOOD ---------- */
+
+
+
+
+
+
+/* ---------- SECTION 5: MUSIC ---------- */
+
+#page-about #music .label {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 6px;
+    text-align: center;
+}
+
+#page-about #music h2 {
+    margin: 10px 0 0 0;
+    color: #ffffff;
+    font-size: 42px;
+    letter-spacing: 2px;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(180, 160, 255, 0.25);
+}
+
+#page-about #music:has(#song-one:hover) #scene-sunflower {
+	opacity: 0.55;
+}
+
+#page-about #music:has(#song-two:hover) #scene-bf {
+	opacity: 0.55;
+}
+
+
+#page-about #music:has(#song-three:hover) #scene-car {
+	opacity: 0.55;
+}
+
+
+#page-about #music:has(#song-four:hover) #scene-gta4 {
+	opacity: 0.55;
+}
+
+#page-about #music {
+	padding: 85px 50px 100px 50px;
+}
+
+#page-about #song-list {
+	margin: 0;
+	padding: 50px 0 0 0;
+	list-style-type: none;
+	text-align: center;
+}
+
+#page-about .song {
+	display: inline-block;
+	position: relative;
+	vertical-align: top;
+	width: 260px;
+	margin: 0 70px 60px 70px;
+	transition: transform 0.4s;
+}
+
+#page-about .song:hover {
+	transform: translateY(-8px);
+}
+
+/* the square album cover */
+#page-about .song img {
+	display: block;
+	position: relative;
+	z-index: 2;
+	width: 260px;
+	height: 260px;
+	object-fit: cover;
+	border-radius: 14px;
+	box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 34px rgba(180, 160, 255, 0.4);
+	transition: box-shadow 0.4s;
+}
+
+/* the vinyl disc, hiding behind the cover */
+#page-about .song::before {
+	content: "";
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	z-index: 1;
+	width: 240px;
+	height: 240px;
+	border-radius: 50%;
+	background-image:
+		radial-gradient(circle, #0a0a0a 0 3%, #ff2a2a 4% 12%, #0a0a0a 13% 15%, transparent 16%),
+		repeating-radial-gradient(circle, #141414 0 3px, #262626 4px 5px);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+	transition: left 0.6s, box-shadow 0.4s;
+}
+
+/* hover: the disc slides out and spins */
+#page-about .song:hover::before {
+	left: 90px;
+	animation: spin 4s linear infinite;
+	box-shadow: 0 0 30px rgba(180, 160, 255, 0.35);
+}
+
+@keyframes spin {
+	from { transform: rotate(0deg); }
+	to   { transform: rotate(360deg); }
+}
+
+#page-about .song h3 {
+	margin: 22px 0 4px 0;
+	font-size: 24px;
+	text-transform: uppercase;
+}
+
+#page-about .song p {
+	margin: 0 0 16px 0;
+	color: #cccccc;
+	font-size: 15px;
+}
+
+/* the player: dark, same width as the cover */
+#page-about .player {
+	display: block;
+	width: 260px;
+	color-scheme: dark;
+}
+
+
+
+/* ---------- SECTION 6: GAMES (open showcase, no boxes) ---------- */
+
+#page-about #games {
+	padding: 90px 60px 120px 60px;
+}
+
+
+#page-about #launcher {
+	position: relative;
+	left: 40px;
+	width: 1000px;
+	margin: 0 auto;
+	text-align: left;
+	overflow: hidden;
+}
+
+#page-about #stage {
+	float: left;
+	width: 660px;
+}
+
+
+#page-about .game {
+	display: none;
+	animation: game-in 0.6s ease;
+}
+
+#page-about #game-mc {
+	display: block;
+}
+
+@keyframes game-in {
+	from { opacity: 0; transform: translateY(16px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+#page-about .trailer {
+	display: block;
+	width: 660px;
+	height: 371px;
+	background-color: #000000;
+	border-radius: 6px;
+	box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+}
+
+
+#page-about .shot {
+	display: none;
+	width: 660px;
+	height: 371px;
+	object-fit: cover;
+	border-radius: 6px;
+	box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+	cursor: pointer;
+}
+
+#page-about .shots li {
+	cursor: pointer;
+}
+
+#page-about .game h3 {
+	margin: 28px 0 4px 0;
+	font-size: 44px;
+	text-transform: uppercase;
+}
+
+#page-about .meta {
+	margin: 0 0 14px 0;
+	color: #9fb3ae;
+	font-size: 13px;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+#page-about .blurb {
+	margin: 0 0 14px 0;
+	color: #d4dedb;
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+#page-about .tags {
+	margin: 0 0 22px 0;
+	padding: 0;
+	list-style-type: none;
+}
+
+#page-about .tags li {
+	display: inline-block;
+	margin: 0 8px 8px 0;
+	padding: 4px 14px;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	border-radius: 20px;
+	color: #ffffff;
+	font-size: 12px;
+	letter-spacing: 1px;
+}
+
+#page-about .shots {
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+	overflow: hidden;
+}
+
+#page-about .shots li {
+	float: left;
+	width: 208px;
+	margin: 0 18px 0 0;
+}
+
+#page-about .shots li:last-child {
+	margin-right: 0;
+}
+
+#page-about .shots img {
+	display: block;
+	width: 100%;
+	height: 117px;
+	object-fit: cover;
+	border-radius: 4px;
+	transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#page-about .shots img:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 42, 42, 0.35);
+}
+
+#page-about #game-menu {
+	float: right;
+	width: 280px;
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+	border-left: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#page-about #game-menu li {
+	margin: 0 0 8px -2px;
+	padding: 18px 0 18px 24px;
+	border-left: 2px solid transparent;
+	color: #7f948f;
+	font-family: 'Press Start 2P', Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.6;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: padding-left 0.3s, color 0.3s, border-color 0.3s;
+}
+
+#page-about #game-menu li span {
+	display: block;
+	margin-bottom: 8px;
+	color: #ff2a2a;
+	font-size: 10px;
+}
+
+#page-about #game-menu li:hover {
+	padding-left: 36px;
+	color: #ffffff;
+}
+
+#page-about #game-menu li.active {
+	border-left-color: #ff2a2a;
+	color: #ffffff;
+}
+
+
+
+
+/*--GALLERY PAGE--*/
+
+/* ---------- GALLERY INTRODUCTION ---------- */
+
+#page-gallery #gallery-intro {
+    margin: 55px auto 30px auto;
+    text-align: center;
+}
+
+#page-gallery #gallery-intro .label {
+    color: #c58aff;
+}
+/* MAIN TITLE */
+
+#page-gallery #title {
+    margin: 5px 0 8px 0;
+    font-size: 46px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: normal;
+}
+
+#page-gallery #intro {
+    margin: 0;
+    color: #aaaaaa;
+    font-size: 16px;
+}
+
+
+/* ---------- FOLDER ARRANGEMENT ---------- */
+
+#page-gallery #folder-list {
+    max-width: 1100px;
+    margin: 45px auto 80px auto;
+    padding: 0;
+    text-align: center;
+    list-style-type: none;
+}
+
+/* THREE TOP, TWO BOTTOM */
+
+#page-gallery .folder-card {
+    display: inline-block;
+    vertical-align: top;
+    width: 250px;
+    margin: 30px 22px;
+    text-align: center;
+}
+
+/* EXPANDED FOLDER */
+
+#page-gallery .folder-card.open {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 35px 0;
+}
+
+
+/* ---------- FOLDER BUTTON ---------- */
+
+#page-gallery .folder-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    appearance: none;
+}
+
+
+/* ---------- FOLDER ART ---------- */
+
+#page-gallery .folder-art {
+    position: relative;
+    display: block;
+    width: 210px;
+    height: 165px;
+    margin: 0 auto;
+}
+
+/* PHOTO PEEKING OUT */
+
+#page-gallery .folder-preview {
+    position: absolute;
+    left: 50%;
+    bottom: 35px;
+
+    width: 115px;
+    height: 90px;
+
+    object-fit: cover;
+
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+
+    transform: translateX(-50%);
+    z-index: 1;
+
+    transition: transform 0.4s ease;
+}
+
+/* PIXEL FOLDER */
+
+#page-gallery .folder-icon {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+
+    width: 200px;
+    height: 145px;
+
+    object-fit: contain;
+    image-rendering: pixelated;
+
+    transform: translateX(-50%);
+    z-index: 2;
+
+    transition: transform 0.35s ease;
+}
+
+
+/* ---------- HOVER EFFECT ---------- */
+
+/* PHOTO LIFTS OUT */
+
+#page-gallery .folder-button:hover .folder-preview {
+    transform: translate(-50%, -25px) rotate(-5deg);
+}
+
+/* FOLDER MOVES SLIGHTLY */
+
+#page-gallery .folder-button:hover .folder-icon {
+    transform: translate(-50%, -4px);
+}
+
+/* FOLDER NAME */
+
+#page-gallery .folder-name {
+    display: block;
+    margin: 12px 0 0 0;
+
+    color: #eeeeee;
+    font-family: "Press Start 2P", cursive;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+#page-gallery .folder-button:hover .folder-name {
+    color: #d7a8ff;
+    text-shadow: 0 0 15px rgba(197, 138, 255, 0.65);
+}
+
+
+/* ---------- EXPANDED PHOTOGRAPHS ---------- */
+
+#page-gallery .photo-grid {
+    display: none;
+    margin: 30px auto 10px auto;
+    padding: 25px 0;
+    text-align: center;
+    list-style-type: none;
+    border-top: 1px solid rgba(197, 138, 255, 0.25);
+}
+
+/* SHOW PHOTOS WHEN OPEN */
+
+#page-gallery .folder-card.open .photo-grid {
+    display: block;
+}
+
+/* PHOTO ITEMS */
+
+#page-gallery .photo-grid li {
+    display: inline-block;
+    vertical-align: top;
+    width: 220px;
+    margin: 12px;
+}
+
+/* PHOTO STYLE */
+
+#page-gallery .photo-grid img {
+    display: block;
+    width: 100%;
+    height: 180px;
+
+    object-fit: cover;
+
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+
+    transition: transform 0.35s, border-color 0.35s,
+                box-shadow 0.35s;
+}
+
+/* PHOTO HOVER */
+
+#page-gallery .photo-grid img:hover {
+    transform: translateY(-7px) scale(1.03);
+    border-color: #c58aff;
+    box-shadow: 0 0 22px rgba(197, 138, 255, 0.3);
+}
+
+/*--GALLERY POSITION REFINEMENT--*/
+
+body#page-gallery {
+    padding: 0;
+}
+
+/* CENTRED INTRODUCTION */
+
+#page-gallery #gallery-intro {
+    margin: 0 auto;
+    padding: 65px 40px 10px 40px;
+    text-align: center;
+}
+
+/* LABEL */
+
+#page-gallery #gallery-intro .label {
+    margin: 0;
+}
+
+/* DESCRIPTION */
+
+#page-gallery #intro {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* FOLDERS */
+
+#page-gallery #folder-list {
+    margin-top: 20px;
+}
+
+
+
+/*--EDUCATION--*/
+
+body#page-education {
+	padding: 0;
+	background-color: #06121c;
+}
+
+/* ---------- TOP ---------- */
+
+#page-education #edu-top {
+	padding: 150px 10% 90px 10%;
+	background-color: #06121c;
+}
+
+#page-education .label {
+	margin: 0;
+}
+
+#page-education #title {
+	margin: 8px 0 0 0;
+	font-size: 64px;
+}
+
+#page-education #intro {
+	max-width: 640px;
+	margin: 20px 0 0 0;
+	font-size: 19px;
+	color: #9fb3ae;
+}
+
+/* ---------- THE STRIPS: long padding, one colour each ---------- */
+
+#page-education #strips {
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+}
+
+#page-education .strip {
+	position: relative;
+	min-height: 380px;
+	padding: 100px 10% 100px 10%;
+	border-left: 10px solid #ffffff;
+	transition: border-left-width 0.3s;
+}
+
+#page-education #strip-tadika { background-color: #2b1840; border-left-color: #c77dff; }
+#page-education #strip-skp    { background-color: #0e2a44; border-left-color: #4cc9f0; }
+#page-education #strip-smksl  { background-color: #0b3a35; border-left-color: #2ee6a6; }
+#page-education #strip-uitm   { background-color: #3d0c12; border-left-color: #ff2a2a; animation: glow 2.4s ease-in-out infinite; }
+
+/* hover: the bright left border grows a little */
+#page-education #strips .strip:hover {
+	border-left-width: 18px;
+}
+
+/* ---------- TEXT ---------- */
+
+#page-education .strip h2 {
+	margin: 0;
+	font-size: 64px;
+	line-height: 1.1;
+	color: #ffffff;
+}
+
+#page-education .school {
+	margin: 10px 0 0 0;
+	font-size: 28px;
+	font-weight: bold;
+	color: #ffffff;
+}
+
+#page-education .place {
+	margin: 4px 0 40px 0;
+	font-size: 17px;
+	color: #b8c4cc;
+}
+
+#page-education .strip h3 {
+	margin: 0 0 6px 0;
+	font-size: 13px;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+}
+
+#page-education #strip-tadika h3 { color: #c77dff; }
+#page-education #strip-skp h3    { color: #4cc9f0; }
+#page-education #strip-smksl h3  { color: #2ee6a6; }
+#page-education #strip-uitm h3   { color: #ff6b6b; }
+
+#page-education .story {
+	max-width: 700px;
+	margin: 0 0 28px 0;
+	font-size: 18px;
+	line-height: 1.7;
+	color: #dddddd;
+}
+
+/* ---------- SMALL PIXEL TOUCHES (each is one line in the HTML to delete) ---------- */
+
+#page-education .icon {
+	position: absolute;
+	right: 10%;
+	top: 50%;
+	margin-top: -55px;
+	height: 110px;
+	image-rendering: pixelated;
+	transition: transform 0.3s;
+}
+
+#page-education .strip:hover .icon {
+	transform: translateY(-8px);
+}
+/* every school logo: the same frame, centred on the strip */
+#page-education .logo {
+	position: absolute;
+	right: 10%;
+	top: 50%;
+	width: 240px;
+	height: 200px;
+	margin-top: -100px;
+	box-sizing: border-box;
+	padding: 14px;
+	object-fit: contain;
+	background-color: #f4f4f4;
+	border-radius: 14px;
+	image-rendering: auto;
+}
+
+#page-education #strip-skp .icon,
+#page-education #strip-smksl .icon {
+	width: 240px;
+	height: 320px;
+	margin-top: -160px;
+	padding: 0;
+	transform: scale (2);
+}
+
+/* tweak each logo separately: less padding = bigger logo inside the frame */
+#page-education #strip-tadika .logo { padding: 18px; }
+#page-education #strip-skp .logo    { padding: 14px; }
+#page-education #strip-smksl .logo  { padding: 14px; }
+
+/* NOW badge and the soft red glow */
+#page-education .badge {
+	position: absolute;
+	top: 0;
+	right: 10%;
+	margin: 0;
+	padding: 10px 22px;
+	background-color: #ff2a2a;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: bold;
+	letter-spacing: 3px;
+}
+
+@keyframes glow {
+	0%, 100% { box-shadow: 0 0 20px rgba(255, 42, 42, 0.2); }
+	50%      { box-shadow: 0 0 50px rgba(255, 42, 42, 0.5); }
+}
+
+/* ---------- OPTIONAL: narrow screens (delete this block if you want strictly taught CSS) ---------- */
+
+@media (max-width: 900px) {
+	#page-education #title { font-size: 44px; }
+	#page-education .strip h2 { font-size: 44px; }
+	#page-education .strip { padding: 80px 8%; }
+	#page-education .icon,
+	#page-education .knight { display: none; }
+}
+
+
+
+/*--CONTACT--*/
+
+body#page-contact {
+	padding: 0;
+}
+
+/* ---------- THE SKY SECTION---------- */
+
+#page-contact #psky {
+	min-height: 100vh;
+	box-sizing: border-box;
+	padding: 200px 60px 100px 60px;
+	text-align: center;
+	background-color: #6ec6ff;
+	background-image: url("../animation/pixelsky.gif");
+	background-size: cover;
+	background-position: center bottom;
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+	image-rendering: pixelated;
+}
+
+#page-contact .label {
+	margin: 0;
+	color: #ffffff;
+	text-shadow: 2px 2px 0 #0b3a6b;
+}
+
+#page-contact #title {
+	margin: 14px 0 0 0;
+	font-family: 'Press Start 2P', Arial, sans-serif;
+	font-size: 40px;
+	line-height: 1.4;
+	letter-spacing: 0;
+	color: #7045A5;
+	text-shadow: 4px 4px 0 #0b3a6b;
+}
+
+#page-contact #intro {
+	max-width: 520px;
+	margin: 24px auto 0 auto;
+	color: #ffffff;
+	text-shadow: 2px 2px 0 #0b3a6b;
+}
+
+#page-contact #closing {
+	color: #800000;
+	font-weight: bold;
+}
+
+#page-contact #scroll-cue {
+	display: inline-block;
+	margin-top: 70px;
+	color: #F2C504;
+	font-family: 'Press Start 2P', Arial, sans-serif;
+	font-size: 12px;
+	text-shadow: 2px 2px 0 #0b3a6b;
+	animation: bob 1.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+	0%, 100% { transform: translateY(0); }
+	50%      { transform: translateY(8px); }
+}
+
+/* ---------- THE SEA SECTION ---------- */
+
+#page-contact #psea {
+	padding: 110px 60px 130px 60px;
+	text-align: center;
+	background-color: #0b4f8a;
+	background-image: url("../animation/pixelsea.gif");
+	background-size: cover;
+	background-position: center top;
+	image-rendering: pixelated;
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+#page-contact #psea h2 {
+	margin: 70px 0 28px 0;
+	font-size: 28px;
+	color: #ffffff;
+	text-shadow: 3px 3px 0 #0a2540;
+}
+
+#page-contact #psea h2:first-child {
+	margin-top: 0;
+}
+
+/* SOCIAL MEDIA */
+
+#page-contact #socials {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+#page-contact .social {
+    display: inline-block;
+    width: 220px;
+    margin: 0 14px 24px 14px;
+    vertical-align: top;
+}
+
+#page-contact .social a {
+    display: block;
+    padding: 20px 14px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.3s, color 0.3s;
+}
+
+#page-contact .social a:hover {
+    transform: translateY(-8px);
+    color: #d8b4ff;
+}
+
+/* SOCIAL MEDIA LOGOS */
+
+#page-contact .social h3 {
+    margin: 0 0 15px 0;
+    font-family: 'Press Start 2P', Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+#page-contact .social h3 img {
+    display: block;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin: 0 auto 20px auto;
+    transition: transform 0.3s;
+}
+
+#page-contact .social a:hover h3 img {
+    transform: translateY(-5px);
+}
+
+#page-contact .social p {
+    margin: 0;
+    color: #cfe8ff;
+    font-size: 15px;
+}
+
+/* EMAIL */
+
+#page-contact address {
+    font-style: normal;
+}
+
+#page-contact address a {
+    display: inline-block;
+    padding: 14px 20px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 18px;
+    text-decoration: none;
+    transition: transform 0.3s, color 0.3s;
+}
+
+#page-contact address a img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 12px;
+}
+
+#page-contact address a:hover {
+    transform: translateY(-4px);
+    color: #d8b4ff;
+}
+
+#page-contact #socials {
+    margin-top: 18px;
+}
+
+#page-contact .social {
+    animation: social-wave 5s ease-in-out infinite;
+}
+
+
+#page-contact .social:nth-child(2) {
+    animation-delay: -1.6s;
+}
+
+#page-contact .social:nth-child(3) {
+    animation-delay: -3.2s;
+}
+
+
+@keyframes social-wave {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+#page-contact .social h3 img {
+    width: 75px;
+    height: 75px;
+    border-radius: 12px;
+    filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.3));
+    transition: transform 0.4s, filter 0.4s;
+}
+
+/* LOGO HOVER */
+
+#page-contact .social a:hover h3 img {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 12px rgba(216, 180, 255, 0.7));
+}
+
+#page-contact #psea h2 {
+    margin-top: 42px;
+    margin-bottom: 22px;
+}
+
+#page-contact #psea h2:first-child {
+    margin-top: 0;
+}
+
+/* ---------- THE FOOTER (the only one on the site) ---------- */
+
+#page-contact footer {
+	padding: 40px 60px;
+	background-color: #061c34;
+	text-align: center;
+	color: #9fb3ae;
+	font-size: 14px;
+}
+
+#page-contact footer p {
+	margin: 4px 0;
+}
